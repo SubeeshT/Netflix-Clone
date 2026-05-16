@@ -1,0 +1,74 @@
+.movie-row {
+  margin-bottom: 40px;
+  position: relative;
+  padding: 0 4%;
+}
+
+.movie-row__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* Wrapper to position arrows over the list */
+.movie-row__container {
+  position: relative;
+}
+
+/* Scrollable horizontal list */
+.movie-row__list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+  padding-top: 8px;
+  /* Hide scrollbar but keep scroll functionality */
+  scrollbar-width: none;         
+  -ms-overflow-style: none;      
+}
+
+.movie-row__list::-webkit-scrollbar {
+  display: none;                 /* Chrome / Safari */
+}
+
+/* Arrow buttons */
+.movie-row__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  width: 44px;
+  height: 80px;
+  font-size: 2.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.2s ease;
+  border-radius: 4px;
+}
+
+.movie-row__container:hover .movie-row__arrow {
+  opacity: 1;
+}
+
+.movie-row__arrow:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.movie-row__arrow--left {
+  left: -44px;
+}
+
+.movie-row__arrow--right {
+  right: -44px;
+}

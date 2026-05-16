@@ -1,0 +1,174 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  /* Gradient fades from black to transparent (Netflix style) */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: background var(--transition);
+}
+
+/* When scrolled, solid black background */
+.navbar--scrolled {
+  background: var(--netflix-black) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Left Side ── */
+.navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--netflix-red);
+  letter-spacing: 3px;
+  font-weight: 900;
+}
+
+.navbar__links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar__links li a {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.navbar__links li a:hover {
+  color: var(--text-primary);
+}
+
+/* ── Right Side ── */
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar__watchlist-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.navbar__watchlist-btn:hover {
+  color: var(--text-primary);
+}
+
+.navbar__icon {
+  font-size: 1rem;
+}
+
+/* Red badge showing count */
+.navbar__badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--netflix-red);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── User Avatar ── */
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  position: relative;
+}
+
+.navbar__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--netflix-red);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__arrow {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+/* ── Dropdown ── */
+.navbar__dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid var(--netflix-border);
+  border-radius: 4px;
+  padding: 12px 16px;
+  min-width: 180px;
+  animation: fadeIn 0.2s ease;
+}
+
+.navbar__dropdown-name {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.navbar__dropdown-email {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.navbar__dropdown hr {
+  border: none;
+  border-top: 1px solid var(--netflix-border);
+  margin: 8px 0;
+}
+
+.navbar__logout {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 4px 0;
+  width: 100%;
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.navbar__logout:hover {
+  color: var(--netflix-red);
+}

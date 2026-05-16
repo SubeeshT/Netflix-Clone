@@ -1,0 +1,179 @@
+.home-page {
+  background: var(--netflix-black);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ── Hero Banner ── */
+.hero {
+  position: relative;
+  height: 85vh;
+  min-height: 500px;
+  max-height: 780px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* Background image */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+
+.hero:hover .hero__backdrop {
+  transform: scale(1.0);
+}
+
+/* Gradient overlays */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.85) 30%, transparent 80%),
+    linear-gradient(to top, rgba(20,20,20,1) 0%, rgba(20,20,20,0.4) 30%, transparent 60%);
+}
+
+/* Content sitting above overlay */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 6% 80px;
+  max-width: 650px;
+  animation: slideInLeft 0.8s ease;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  text-shadow: 2px 4px 12px rgba(0,0,0,0.6);
+}
+
+/* Meta info row */
+.hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.hero__score {
+  color: #f5c518;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.hero__year,
+.hero__duration {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.hero__rating {
+  border: 1px solid var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero__description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Genre tags */
+.hero__genres {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.hero__genre-tag {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.hero__buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  border: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.hero__btn--play {
+  background: var(--text-primary);
+  color: var(--netflix-black);
+}
+
+.hero__btn--play:hover {
+  background: rgba(255,255,255,0.85);
+  transform: scale(1.02);
+}
+
+.hero__btn--info {
+  background: rgba(109, 109, 110, 0.7);
+  color: var(--text-primary);
+}
+
+.hero__btn--info:hover {
+  background: rgba(109, 109, 110, 0.5);
+  transform: scale(1.02);
+}
+
+.hero__btn--watchlist {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.5);
+  color: var(--text-primary);
+}
+
+.hero__btn--watchlist:hover {
+  border-color: white;
+}
+
+.hero__btn--watchlist.active {
+  background: rgba(229, 9, 20, 0.3);
+  border-color: var(--netflix-red);
+  color: var(--netflix-red);
+}
+
+/* ── Rows area ── */
+.home-page__rows {
+  margin-top: -60px;  
+  position: relative;
+  z-index: 5;
+}

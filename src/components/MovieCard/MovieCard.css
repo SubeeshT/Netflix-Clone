@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════════════════
+   MOVIE CARD  — Final version
+   Cards are portrait (2:3) to match TMDB w500 posters
+   ═══════════════════════════════════════════════════ */
+
+.movie-card {
+  flex: 0 0 auto;
+  width: 155px;                  /* portrait width */
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  position: relative;
+  border-radius: 6px;
+  overflow: visible;
+  z-index: 1;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+/* ── Image Wrapper ── */
+.movie-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;          /* portrait — matches w500 poster */
+  border-radius: 6px;
+  overflow: hidden;
+
+  /* shimmer skeleton while image loads */
+  background-color: #1f1f1f;
+  background-image: linear-gradient(
+    90deg,
+    #1f1f1f 0px,
+    #2d2d2d 80px,
+    #1f1f1f 160px
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* stop shimmer once image loaded */
+.movie-card__image-wrapper:has(img[src]:not([src=""])) {
+  animation: none;
+  background-image: none;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+/* ── Image ── */
+.movie-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* keep title/face at top */
+  display: block;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.movie-card:hover .movie-card__image {
+  transform: scale(1.05);
+  filter: brightness(0.55);
+}
+
+/* ── Overlay ── */
+.movie-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    transparent 75%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 6px;
+}
+
+.movie-card:hover .movie-card__overlay {
+  opacity: 1;
+}
+
+/* ── Play button ── */
+.movie-card__play-btn {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--netflix-black);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  transition: background 0.2s, transform 0.2s;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.movie-card__play-btn:hover {
+  background: white;
+  transform: scale(1.12);
+}
+
+/* ── Watchlist button ── */
+.movie-card__watchlist-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.movie-card__watchlist-btn:hover,
+.movie-card__watchlist-btn.active {
+  background: var(--netflix-red);
+  border-color: var(--netflix-red);
+  transform: scale(1.1);
+}
+
+/* ── Meta row ── */
+.movie-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+}
+
+.movie-card__score {
+  color: #f5c518;
+  font-weight: 700;
+}
+
+.movie-card__rating {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.movie-card__year {
+  color: var(--text-secondary);
+}
+
+/* ── Info below image ── */
+.movie-card__info {
+  padding: 7px 2px 4px;
+}
+
+.movie-card__title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+.movie-card__genre {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

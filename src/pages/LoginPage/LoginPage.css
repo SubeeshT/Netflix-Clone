@@ -1,0 +1,169 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #000;
+}
+
+/* Dark background image */
+.login-page__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+    url('https://localdstvinstaller.co.za/wp-content/uploads/2018/08/netflix-1030x579.jpg')
+    center / cover no-repeat;
+  z-index: 0;
+}
+
+/* Top navbar for logo */
+.login-page__navbar {
+  position: relative;
+  z-index: 1;
+  padding: 24px 60px;
+}
+
+.login-page__logo {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  color: var(--netflix-red);
+  letter-spacing: 4px;
+}
+
+/* Center wrapper */
+.login-page__wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+/* White glass-style form card */
+.login-page__form-card {
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 50px 60px 60px;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeIn 0.5s ease;
+}
+
+.login-page__heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+/* Form */
+.login-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-page__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-page__input {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 16px 14px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.login-page__input::placeholder {
+  color: var(--text-muted);
+}
+
+.login-page__input:focus {
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1);
+}
+
+/* Error box */
+.login-page__error {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid var(--netflix-red);
+  border-radius: 4px;
+  padding: 10px 14px;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+}
+
+/* Submit button */
+.login-page__submit-btn {
+  background: var(--netflix-red);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+
+.login-page__submit-btn:hover:not(:disabled) {
+  background: var(--netflix-red-hover);
+}
+
+.login-page__submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-page__submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Toggle text */
+.login-page__toggle {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.login-page__toggle-btn {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.login-page__toggle-btn:hover {
+  color: var(--text-secondary);
+}
+
+.login-page__hint {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-page__form-card {
+    padding: 36px 24px 40px;
+  }
+  .login-page__navbar {
+    padding: 20px 24px;
+  }
+}
